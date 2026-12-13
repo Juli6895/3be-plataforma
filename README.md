@@ -23,3 +23,6 @@ Botón **DEMO** (esquina inferior derecha): cambia la vista (visitante, persona,
 > MVP de demostración: los pagos son simulados y los datos se guardan solo en el navegador.
 
 `version-anterior.html` conserva el prototipo anterior.
+
+## App instalable
+La página funciona como app (PWA): en Chrome/Edge aparece el botón **Instalar app** (o el ícono de instalar en la barra de direcciones); en iPhone, Safari → Compartir → **Agregar a inicio**. Abre en pantalla completa con ícono propio y funciona sin conexión (el video requiere internet).

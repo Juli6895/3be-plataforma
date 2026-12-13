@@ -1,0 +1,23 @@
+{
+  "name": "3Be Consulting · Academia",
+  "short_name": "3Be Academia",
+  "description": "Talleres virtuales de liderazgo: práctica, anónima y medible. #SerMásTú",
+  "lang": "es-CO",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B1730",
+  "theme_color": "#0B1730",
+  "categories": ["education", "business"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Mis cursos", "url": "./#/mi-aprendizaje", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Diagnóstico de equipo", "url": "./#/diagnostico", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
