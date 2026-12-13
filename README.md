@@ -6,9 +6,9 @@ Prototipo navegable del nuevo sitio de 3Be Consulting con la Academia de tallere
 
 | Fondo | Enlace |
 |---|---|
-| Negro | https://juli6895.github.io/3be-plataforma/ |
+| Azul noche (principal) | https://juli6895.github.io/3be-plataforma/ |
 | Blanco | https://juli6895.github.io/3be-plataforma/?tema=blanco |
-| Azul noche | https://juli6895.github.io/3be-plataforma/?tema=azul |
+| Negro | https://juli6895.github.io/3be-plataforma/?tema=negro |
 
 ## Qué incluye
 - Inicio interactivo con abrebocas del video de bienvenida (0:00–0:44).
