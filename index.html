@@ -452,6 +452,28 @@ tbody tr:hover{background:rgba(157,188,255,.03)}
 .vs-new{border-color:var(--blue)}.vs-new li span{color:var(--sky)}
 .steps.five{grid-template-columns:repeat(5,1fr)}
 @media(max-width:1000px){.steps.five{grid-template-columns:1fr}.steps.five .step{border-right:0;border-bottom:1px solid var(--line)}.steps.five .step:last-child{border-bottom:0}}
+.need h3{font-size:20px;margin:10px 0 16px}
+.journey{display:grid;gap:14px}
+.jstep{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--night)}
+.jn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--royal),var(--navy-2));color:#fff}
+.jstep h3{font-size:18px;margin-bottom:6px}.jstep p{font-size:15px;line-height:1.55}
+.jtags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ecurve{width:100%;height:170px;display:block}
+.ecurve-l{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:13px;color:var(--muted);margin:0 -2%}
+.note{margin-top:22px;padding:18px 22px;border-left:3px solid var(--blue);border-radius:0 14px 14px 0;background:rgba(61,116,255,.08);font-size:15px;line-height:1.55}
+.note b{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);margin-bottom:6px}
+.route{display:grid;gap:14px}
+.route-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:6px}
+.route-head h3{font-size:22px;margin-bottom:4px}
+.route-row{display:block;padding:18px;border:1px solid var(--line);border-radius:14px;transition:border-color .2s,transform .2s}
+.route-row:hover{border-color:var(--blue);transform:translateY(-2px)}
+.route-row.gray{opacity:.6}
+.route-t{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.route-row p{font-size:14px;margin-bottom:12px}
+.route-items{display:grid;gap:8px}
+.route-items span{display:flex;gap:10px;align-items:center;font-size:14px}
+.route-items i{font-style:normal;color:var(--sky);width:16px}
+.route-items em{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted)}
 .quote{margin:0;padding:18px;border-radius:14px;background:rgba(61,116,255,.07);font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:12px}
 .quote span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .ring-labels text{font:500 14px var(--sans);fill:#E6EEFF;text-anchor:middle;opacity:0;transition:opacity .4s}
@@ -869,7 +891,14 @@ function renderHome(){
 
   <section class="section" style="padding-top:0">
     <div class="container">
-      <h2 class="reveal" style="margin-bottom:30px">Por qué <span class="accent">3be</span></h2>
+      <span class="eyebrow reveal">La estrategia 3be</span>
+      <h2 class="reveal" style="margin:14px 0 12px">Formamos líderes que se atreven a ser, <span class="accent">sin frenar la operación.</span></h2>
+      <p class="muted reveal" style="font-size:17px;margin-bottom:30px;max-width:760px">Talleres prácticos y kinestésicos que reprograman creencias, revelan propósito y enseñan a negociar.</p>
+      <div class="grid g2 reveal" style="margin-bottom:70px">
+        <div class="card need"><span class="eyebrow">Usuario · el líder / trabajador</span><h3>Lo que necesita y hoy no encuentra</h3><ul class="check-list">${['Expresar emociones y dificultades sin miedo al juicio.','Acompañamiento de talento humano en un espacio seguro.','Retroalimentación asertiva dentro del equipo.','Aprendizaje práctico que resuelva retos emocionales reales.','Un canal anónimo para quejas y dificultades.','Reprogramar creencias limitantes y encontrar su propósito.'].map(t=>`<li>${I.check}<span>${t}</span></li>`).join('')}</ul></div>
+        <div class="card need"><span class="eyebrow">Cliente · la empresa</span><h3>Lo que compra cuando contrata 3be</h3><ul class="check-list">${['Mejorar indicadores operacionales y de cultura.','Formar al personal sin afectar la operación.','Reducir costos de formación y evitar mover equipos.','Formaciones efectivas, con impacto demostrable.','Visibilidad del clima real, medido de forma anónima.','Un tablero que traduce el cambio humano en indicadores.'].map(t=>`<li>${I.check}<span>${t}</span></li>`).join('')}</ul></div>
+      </div>
+      <h2 class="reveal" style="margin-bottom:30px">Por qué <span class="accent">3be</span> gana</h2>
       <div class="grid g2 vs reveal">
         <div class="card vs-old"><span class="eyebrow" style="color:var(--muted)">Lo que ofrece el mercado hoy</span><ul>${['Charlas de venta masiva','Capacitaciones generales y conferencias','Aprendizaje pasivo que se olvida','Sin medición anónima del clima','Sin seguimiento por persona'].map(t=>`<li><span>—</span>${t}</li>`).join('')}</ul></div>
         <div class="card vs-new"><span class="eyebrow">Lo que hace 3be diferente</span><ul>${['Talleres kinestésicos e interactivos','Evaluación de cultura 100% anónima','Videos guiados en cada taller','Registro y seguimiento por persona','Impacto medible: cultura + operación'].map(t=>`<li><span>+</span>${t}</li>`).join('')}</ul></div>
@@ -913,15 +942,43 @@ function renderHome(){
 
   <section class="section" style="padding-top:0">
     <div class="container">
-      <h2 class="reveal" style="margin-bottom:12px">El recorrido, <span class="accent">paso a paso</span></h2>
-      <p class="muted reveal" style="font-size:17px;margin-bottom:36px">Del miedo a expresarse a la transformación medible, sin salir del rol.</p>
-      <div class="steps five reveal">
-        <div class="step"><h3>Diagnóstico anónimo</h3><p>Línea base de cultura en 6 minutos.</p></div>
-        <div class="step"><h3>Formación</h3><p>3 talleres con video guiado y práctica.</p></div>
-        <div class="step"><h3>Reto real</h3><p>Lo aprendido se aplica en el equipo.</p></div>
-        <div class="step"><h3>Feedback asertivo</h3><p>Espacio guiado y canal anónimo.</p></div>
-        <div class="step"><h3>Impacto</h3><p>Antes y después, en indicadores.</p></div>
+      <span class="eyebrow reveal">Experiencia del líder</span>
+      <h2 class="reveal" style="margin:14px 0 12px">El recorrido, <span class="accent">paso a paso</span></h2>
+      <p class="muted reveal" style="font-size:17px;margin-bottom:36px;max-width:760px">Cinco momentos que llevan al líder del miedo a expresarse hasta la transformación medible — de forma segura, práctica y sin salir de su rol.</p>
+      <div class="journey reveal">
+        ${[['Diagnóstico anónimo','El líder responde una evaluación breve de cultura y estado emocional. 100% anónima: nadie sabe quién dijo qué. Aquí nace la línea base de impacto.',['6 min','anónimo','línea base']],
+           ['Formación · los 3 talleres','Reprogramación de creencias, propósito y legado, y negociación. Cada taller combina video guiado y ejercicios kinestésicos que se practican, no solo se escuchan.',['video guiado','práctica','a su ritmo']],
+           ['Aplicación en el reto real','El líder lleva lo aprendido a una situación real de su equipo. La plataforma le propone un reto y registra cómo lo resolvió.',['reto real','en operación','evidencia']],
+           ['Retroalimentación asertiva','Espacio guiado para dar y recibir feedback dentro del equipo, con estructura y sin juicio. También un canal anónimo para expresar quejas y dificultades.',['feedback 360','canal anónimo','sin juicio']],
+           ['Seguimiento e impacto','Se repite el diagnóstico y se comparan indicadores. El líder ve su evolución; la empresa, el cambio en cultura y operación.',['antes / después','indicadores','evolución']]]
+          .map(([t,d,tags],i)=>`<div class="jstep"><span class="jn">${i+1}</span><div><h3>${t}</h3><p class="muted">${d}</p><div class="jtags">${tags.map(x=>`<span class="chip gray">${x}</span>`).join('')}</div></div></div>`).join('')}
       </div>
+      <div class="card reveal" style="margin-top:26px">
+        <h3 style="font-size:18px;margin-bottom:4px">Curva emocional del recorrido</h3>
+        <p class="muted" style="font-size:14px;margin-bottom:14px">De la tensión inicial a la confianza. El diseño de la experiencia sostiene al líder justo donde más cuesta.</p>
+        <svg class="ecurve" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="ecg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D74FF" stop-opacity=".35"/><stop offset="1" stop-color="#3D74FF" stop-opacity="0"/></linearGradient></defs>
+          <path d="M100 150 C 200 150, 220 185, 300 185 S 420 120, 500 115 S 620 70, 700 65 S 830 30, 900 25 L900 220 L100 220Z" fill="url(#ecg)"/>
+          <path d="M100 150 C 200 150, 220 185, 300 185 S 420 120, 500 115 S 620 70, 700 65 S 830 30, 900 25" fill="none" stroke="#3D74FF" stroke-width="3"/>
+          ${[[100,150],[300,185],[500,115],[700,65],[900,25]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#9DBCFF"/>`).join('')}
+        </svg>
+        <div class="ecurve-l">${['Diagnóstico','Talleres','Reto real','Feedback','Impacto'].map(t=>`<span>${t}</span>`).join('')}</div>
+      </div>
+      <div class="note reveal"><b>Modelo</b> La plataforma centraliza el ciclo completo: Diagnóstico anónimo → Formación (3 talleres + videos) → Aplicación práctica → Retroalimentación asertiva → Medición de impacto.</div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <span class="eyebrow reveal">Formación</span>
+      <h2 class="reveal" style="margin:14px 0 12px">Tu ruta de <span class="accent">talleres</span></h2>
+      <p class="muted reveal" style="font-size:17px;margin-bottom:30px;max-width:760px">Así ve el líder su formación: tres talleres, cada uno con video guiado, ejercicios prácticos y un cierre de aplicación. Avanza a su ritmo, sin frenar la operación.</p>
+      <div class="card route reveal">
+        <div class="route-head"><div><h3>Hola, líder 👋 Vas por buen camino</h3><p class="muted" style="font-size:14px">Has completado 1 de 3 talleres · 5 de 12 sesiones · próxima sesión: "Reescribe tu creencia raíz"</p></div><div class="score-ring" style="--v:42;width:96px;height:96px"><b style="font-size:22px">42%</b></div></div>
+        ${[['creencias','Completado','ok'],['proposito','En curso','warn'],['negociacion','Por desbloquear','gray']].map(([id,st,c])=>{const co=course(id); const items=co.lessons.slice(1); const marks={ok:['9:40','práctica','hecho'],warn:['11:20','en curso','pendiente'],gray:['10:05','práctica','pendiente']}[c];
+          return `<a href="#/curso/${id}" class="route-row ${c}"><div class="route-t"><b>Taller ${co.n.slice(1)} · ${co.title}</b><span class="chip ${c}">${st}</span></div><p class="muted">${co.tagline}</p><div class="route-items">${items.map((l,i)=>`<span><i>${['▶','✎','✓'][i]}</i>${l[0]}<em>${marks[i]}</em></span>`).join('')}</div></a>`}).join('')}
+      </div>
+      <div class="note reveal"><b>Clave</b> Cada taller cierra con un reto real que el líder aplica en su equipo. Eso convierte la formación en cambio de comportamiento — lo que las conferencias no logran.</div>
     </div>
   </section>
 
@@ -1562,6 +1619,8 @@ function renderCompany(){
           <div class="card"><h3 style="font-size:16px;margin-bottom:4px">Dimensiones de cultura</h3><p class="muted" style="font-size:13px;margin-bottom:18px">Evaluación anónima (0–100)</p>
             ${[['Seguridad psicológica',81],['Comunicación asertiva',74],['Propósito compartido',69],['Manejo de conflictos',72],['Reconocimiento',66]].map(([t,v])=>`<div class="hbar" style="grid-template-columns:170px 1fr 34px"><span>${t}</span><div class="bar ${v>=75?'ok':''}" style="height:9px"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join('')}</div>
         </div>
+        <div class="card" style="margin-bottom:20px;display:flex;gap:30px;align-items:center;flex-wrap:wrap"><div class="score-ring" style="--v:92"><b>92%</b></div><div style="flex:1;min-width:240px"><h3 style="font-size:16px;margin-bottom:4px">Participación por taller</h3><p class="muted" style="font-size:13px;margin-bottom:14px">Líderes que completaron cada uno de los tres pilares · 92% finalizan.</p>
+          ${[['Taller 1 · Creencias',142],['Taller 2 · Propósito',131],['Taller 3 · Negociación',118]].map(([t,v])=>`<div class="hbar" style="grid-template-columns:170px 1fr 40px"><span>${t}</span><div class="bar" style="height:9px"><i style="width:${v/142*100}%"></i></div><b>${v}</b></div>`).join('')}</div></div>
         <div class="card"><h3 style="font-size:16px;margin-bottom:4px">Voz anónima del equipo</h3><p class="muted" style="font-size:13px;margin-bottom:16px">Nadie ve quién lo escribió.</p>
           <div class="grid g3">${[['Por primera vez sentí que podía decir lo que pensaba sin miedo a que me señalaran.','Área operaciones'],['El taller de creencias me sirvió más que cinco años de charlas. Aquí sí practiqué.','Líder de turno'],['Aprendí a negociar con mi jefe sin romper la relación. Eso cambió mi día a día.','Coordinación']].map(([q,a])=>`<blockquote class="quote">“${q}”<span>— ${a}</span></blockquote>`).join('')}</div></div>
       </div>
