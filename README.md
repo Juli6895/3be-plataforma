@@ -12,9 +12,10 @@ Prototipo navegable del nuevo sitio de 3Be Consulting con la Academia de tallere
 
 ## Qué incluye
 - Inicio interactivo con abrebocas del video de bienvenida (0:00–0:44).
-- Catálogo de 4 talleres: Creencias limitantes, Propósito y legado, Negociación y ventas desde el celular, Finanzas corporativas.
+- Los tres pilares (SER 01 Reprogramar creencias y miedos, SER 02 Propósito, sentido y legado, SER 03 Negociación y acuerdos) + Finanzas corporativas como complementario.
 - Compra individual con pago simulado, reproductor de clases, evaluación y certificado.
-- Talento Humano: examen diagnóstico del equipo, compra de cupos, inscripción de colaboradores y panel de seguimiento.
+- Talento Humano: diagnóstico anónimo de cultura, compra de cupos, seguimiento e informe de impacto (antes/después, dimensiones de cultura, voz anónima del equipo).
+- Colaborador: canal anónimo para expresar dificultades.
 - Panel de administración con estadísticas y propuesta de manual de marca.
 
 Botón **DEMO** (esquina inferior derecha): cambia la vista (visitante, persona, colaborador, Talento Humano, administrador) y el color de fondo.

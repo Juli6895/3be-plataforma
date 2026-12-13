@@ -441,6 +441,22 @@ tbody tr:hover{background:rgba(157,188,255,.03)}
 .hero-visual:hover .emblem .ring{stroke-width:2.6;filter:drop-shadow(0 0 8px rgba(61,116,255,.9))}
 .hero-visual:hover .emblem .rings{animation-duration:14s}
 @media(max-width:560px){.hero-visual{display:block!important;width:100%;max-width:340px;margin:10px auto 0;overflow:hidden}.hero .par:not([data-d="-0.4"]){display:none}}
+.pillar{display:flex;flex-direction:column;gap:12px;min-height:280px;position:relative}
+.pillar-n{font-size:12px;letter-spacing:.2em;font-weight:700;color:var(--sky)}
+.pillar h3{font-size:30px;font-weight:350}
+.pillar p{font-size:15px}
+.vs ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.vs li{display:flex;gap:12px;font-size:16px}
+.vs li span{width:16px;font-weight:700}
+.vs-old{opacity:.75}.vs-old li span{color:var(--muted)}
+.vs-new{border-color:var(--blue)}.vs-new li span{color:var(--sky)}
+.steps.five{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1000px){.steps.five{grid-template-columns:1fr}.steps.five .step{border-right:0;border-bottom:1px solid var(--line)}.steps.five .step:last-child{border-bottom:0}}
+.quote{margin:0;padding:18px;border-radius:14px;background:rgba(61,116,255,.07);font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:12px}
+.quote span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.ring-labels text{font:500 14px var(--sans);fill:#E6EEFF;text-anchor:middle;opacity:0;transition:opacity .4s}
+.hero-visual:hover .ring-labels text{opacity:.95}
+body.light .ring-labels text{fill:#0E1D38}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 
@@ -509,7 +525,7 @@ body.navy .hero::after{background:radial-gradient(closest-side,rgba(30,60,120,.7
     <div class="foot-grid">
       <div>
         <a href="#/" class="logo" style="margin-bottom:16px"><span class="logo-mark">3<b>B</b></span><span style="color:var(--text)">3Be Consulting<small>Desde el ser</small></span></a>
-        <p style="max-width:320px">Consultoría empresarial y formación virtual para transformar organizaciones y personas desde el ser. Medellín, Colombia.</p>
+        <p style="max-width:320px">Formación de líderes que sí genera impacto. Práctica · Anónima · Medible. #SerMásTú — Medellín, Colombia.</p>
       </div>
       <div><h4>Academia</h4><a href="#/academia">Cursos virtuales</a><a href="#/empresas">Planes para empresas</a><a href="#/mi-aprendizaje">Mi aprendizaje</a></div>
       <div><h4>Consultoría</h4><a href="#/" data-scroll="consultoria">Diagnóstico empresarial</a><a href="#/" data-scroll="consultoria">Planeación estratégica</a><a href="#/" data-scroll="consultoria">Auditoría y revisoría</a></div>
@@ -550,37 +566,37 @@ const initials = n => String(n||'?').split(' ').filter(Boolean).slice(0,2).map(w
 const today = () => new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
 
 const COURSES = [
-  { id:'creencias', n:'01', title:'Creencias limitantes', tagline:'Identifica y transforma las ideas que frenan tu crecimiento personal y profesional.',
-    price:190000, hours:'2 h 20 min', level:'Todos los niveles', grad:['#1E4FD8','#0A1222'],
-    learn:['Reconocer las creencias que condicionan tus decisiones','Entender de dónde vienen y cómo se refuerzan','Convertirlas en creencias potenciadoras','Construir un plan de acción personal medible'],
-    lessons:[['Bienvenida a 3Be: dos hemisferios, una forma de pensar','2 min'],['El origen de nuestras creencias','28 min'],['Identifica tus creencias limitantes','35 min'],['De la limitación a la posibilidad','42 min'],['Tu plan de acción personal','33 min']],
+  { id:'creencias', n:'01', title:'Reprogramar creencias y miedos', tagline:'Identifica y desactiva las creencias limitantes que afectan tu vida, tu equipo y tu entorno familiar.',
+    price:190000, hours:'12 min de video + práctica', level:'Todos los niveles', grad:['#1E4FD8','#0A1222'],
+    learn:['Reconocer los miedos que te frenan a expresarte','Mapear tus creencias con ejercicios kinestésicos','Reescribir tu creencia raíz','Aplicarlo en un reto real con tu equipo'],
+    lessons:[['Bienvenida a 3Be: dos hemisferios, una forma de pensar','2 min'],['Video guía: el origen del miedo a expresarse','9:40'],['Ejercicio kinestésico: mapa de creencias','Práctica'],['Cierre: reescribe tu creencia raíz','Reto real']],
     quiz:[
       ['¿Qué es una creencia limitante?',['Una idea que asumimos como verdad y que restringe nuestras acciones','Un objetivo poco ambicioso','Una norma interna de la empresa','Una emoción pasajera'],0],
-      ['¿Cuál es el primer paso para transformarla?',['Ignorarla hasta que desaparezca','Identificarla y hacerla consciente','Pedirle a otro que la cambie','Cambiar de trabajo'],1],
-      ['¿Cuál de estas frases es un ejemplo de creencia limitante?',['"La reunión es a las 3"','"Hoy hace frío"','"Yo no soy bueno para vender"','"Me gusta el café"'],2],
-      ['Una creencia potenciadora se consolida mejor con…',['Repetir frases sin actuar','Evitar los retos','Compararse con otros','Evidencia y pequeñas acciones repetidas'],3]
+      ['¿Cuál es el primer paso para desactivarla?',['Ignorarla hasta que desaparezca','Identificarla y hacerla consciente','Pedirle a otro que la cambie','Cambiar de trabajo'],1],
+      ['¿Cuál de estas frases es un ejemplo de creencia limitante?',['"La reunión es a las 3"','"Hoy hace frío"','"Si digo lo que pienso, me van a juzgar"','"Me gusta el café"'],2],
+      ['¿Por qué los talleres 3be son kinestésicos?',['Porque son más cortos','Porque no requieren atención','Porque reemplazan la evaluación','Porque lo que se practica con el cuerpo se integra y no se olvida'],3]
     ]},
-  { id:'proposito', n:'02', title:'Propósito y legado', tagline:'Conecta lo que haces con lo que eres y diseña el impacto que quieres dejar.',
-    price:190000, hours:'2 h 40 min', level:'Todos los niveles', grad:['#3D74FF','#0E1D38'],
-    learn:['Descubrir tu propósito con herramientas prácticas','Alinear tu propósito con el de la organización','Pasar del hacer al ser en tu liderazgo','Diseñar un legado consciente'],
-    lessons:[['Del hacer al ser','30 min'],['Descubre tu propósito','45 min'],['Propósito en la organización','40 min'],['Diseña tu legado','45 min']],
+  { id:'proposito', n:'02', title:'Propósito, sentido y legado', tagline:'Encuentra tu propósito, define el legado que quieres dejar y aprende a manifestar la realidad que deseas.',
+    price:190000, hours:'19 min de video + práctica', level:'Todos los niveles', grad:['#3D74FF','#0E1D38'],
+    learn:['Pasar de la rutina al sentido','Escribir una carta a tu yo del futuro','Redactar tu declaración de propósito','Conectar tu propósito con el de tu equipo'],
+    lessons:[['Introducción: del hacer al ser','8 min'],['Video guía: de la rutina al sentido','11:20'],['Ejercicio: carta a tu yo del futuro','Práctica'],['Cierre: tu declaración de propósito','Reto real']],
     quiz:[
       ['El propósito personal es…',['La razón profunda que orienta tus decisiones','Tu cargo actual','La meta de ventas del año','Un eslogan de marca'],0],
       ['El legado se entiende como…',['El salario acumulado','El impacto que permanece en otros','La antigüedad en la empresa','Un documento legal'],1],
-      ['¿Cómo se conecta tu propósito con el de la organización?',['No es necesario conectarlos','Cambiando tus valores por los de la empresa','Encontrando valores y causas compartidas','Solo a través del salario'],2],
-      ['¿Qué herramienta se usa para explorar el propósito?',['Diagrama de Gantt','Balance general','Organigrama','Ikigai'],3]
+      ['¿Para qué sirve la carta a tu yo del futuro?',['Para enviarla a tu jefe','Para reemplazar tu hoja de vida','Para visualizar la realidad que quieres construir','Para evaluar a tu equipo'],2],
+      ['¿Cómo se conecta tu propósito con el de la organización?',['No es necesario conectarlos','Cambiando tus valores por los de la empresa','Solo a través del salario','Encontrando valores y causas compartidas'],3]
     ]},
-  { id:'negociacion', n:'03', title:'Negociación y ventas desde el celular', tagline:'Convierte tu celular en una oficina de ventas: prospecta, negocia y cierra por chat.',
-    price:240000, hours:'3 h 25 min', level:'Intermedio', grad:['#142A52','#06080D'],
-    learn:['Prospectar por WhatsApp y redes sin ser invasivo','Guiones y notas de voz que convierten','Manejar objeciones por chat','Cerrar y hacer seguimiento con método'],
-    lessons:[['El celular como oficina de ventas','25 min'],['Prospección por WhatsApp y redes','45 min'],['Guiones y notas de voz que convierten','40 min'],['Manejo de objeciones por chat','50 min'],['Cierre y seguimiento','45 min']],
+  { id:'negociacion', n:'03', title:'Negociación y acuerdos', tagline:'Llega a acuerdos con compañeros, jefes, clientes y proveedores — y en tus relaciones personales.',
+    price:240000, hours:'17 min de video + práctica', level:'Todos los niveles', grad:['#142A52','#06080D'],
+    learn:['Negociar sin perder la relación','Preparar conversaciones difíciles','Cerrar acuerdos también desde el celular','Aplicarlo en un reto de negociación real'],
+    lessons:[['Introducción: ¿por qué evitamos negociar?','7 min'],['Video guía: negociar sin perder la relación','10:05'],['Simulación: el acuerdo difícil','Práctica'],['Cierre: tu reto de negociación real','Reto real']],
     quiz:[
-      ['El primer mensaje a un prospecto debe ser…',['Personalizado, breve y con una pregunta abierta','Un catálogo completo en PDF','Una lista de precios','Un audio de 5 minutos'],0],
-      ['¿Cuándo conviene una nota de voz?',['Siempre, en lugar de texto','Cuando aporta cercanía y dura menos de un minuto','Nunca','Solo de noche'],1],
+      ['Una buena negociación busca…',['Un acuerdo que cuide la relación','Ganar a toda costa','Evitar la conversación','Ceder siempre'],0],
+      ['Antes de negociar con tu jefe conviene…',['Improvisar','Entender sus intereses y los tuyos','Enviar un audio largo','Esperar a que él proponga'],1],
       ['Ante "está muy caro", lo mejor es…',['Bajar el precio de inmediato','Dejar de responder','Indagar qué valor espera y reencuadrar','Enviar otro catálogo'],2],
-      ['En WhatsApp Business, para organizar clientes se usan…',['Estados diarios','Grupos masivos','Stickers','Etiquetas y catálogo'],3]
+      ['Por chat o celular, el primer mensaje debe ser…',['Un catálogo en PDF','Una lista de precios','Un audio de 5 minutos','Breve, personalizado y con una pregunta abierta'],3]
     ]},
-  { id:'finanzas', n:'04', title:'Finanzas corporativas', tagline:'Lee los números de tu empresa y toma decisiones con criterio financiero.',
+  { id:'finanzas', n:'04', extra:true, title:'Finanzas corporativas', tagline:'Lee los números de tu empresa y toma decisiones con criterio financiero.',
     price:290000, hours:'4 h 05 min', level:'Intermedio', grad:['#1E4FD8','#142A52'],
     learn:['Leer estados financieros sin ser contador','Gestionar flujo de caja y capital de trabajo','Usar indicadores clave: márgenes y EBITDA','Evaluar inversiones y financiación'],
     lessons:[['Lectura de estados financieros','50 min'],['Flujo de caja y capital de trabajo','45 min'],['Indicadores clave: márgenes y EBITDA','50 min'],['Punto de equilibrio y presupuesto','40 min'],['Decisiones de inversión y financiación','40 min']],
@@ -623,7 +639,7 @@ const USERS = {
 /* =====================================================================
    ESTADO (localStorage simula el backend)
    ===================================================================== */
-const KEY = '3be-academia-mvp-v1';
+const KEY = '3be-academia-mvp-v2';
 const fresh = () => ({ role:'visitante', user:null, enroll:{}, company:null, sales:[] });
 let S; try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch { S = fresh(); }
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
@@ -696,7 +712,7 @@ function cover(c, h=170){
     <span class="shape" style="width:180px;height:180px;left:-40px;top:-60px;background:radial-gradient(closest-side,rgba(157,188,255,.35),transparent)"></span>
     <span class="shape" style="width:120px;height:120px;right:30%;bottom:-50px;border:1px solid rgba(230,238,255,.2);filter:none"></span>
     <span class="shape" style="width:220px;height:220px;right:-60px;top:-80px;border:1px solid rgba(230,238,255,.12);filter:none"></span>
-    <span class="tag chip" style="background:rgba(6,8,13,.45);color:#fff">Curso ${c.n}</span>
+    <span class="tag chip" style="background:rgba(6,8,13,.45);color:#fff">${c.extra?'Complementario':'SER '+c.n}</span>
     <span class="num">${c.n}</span></div>`;
 }
 
@@ -734,8 +750,8 @@ function renderNav(){
    ===================================================================== */
 const TEASER_END = 44;
 const CHAPTERS = [[0,'Las charlas motivacionales…'],[10,'El 70% de las transformaciones fallan'],[24,'Tenemos dos hemisferios'],[45,'Imagina un puente'],[63,'¿Qué hacemos en 3Be?'],[88,'Cambiar el estado del SER']];
-const PICKS = [['creencias','La confianza de mi equipo'],['proposito','El sentido de lo que hacemos'],['negociacion','Vender más desde el celular'],['finanzas','Entender los números']];
-const ROT = ['desde el ser','con propósito','con resultados'];
+const PICKS = [['creencias','Perder el miedo a expresarme'],['proposito','Encontrar sentido y legado'],['negociacion','Llegar a mejores acuerdos'],['finanzas','Entender los números']];
+const ROT = ['sí genera impacto','se practica','se puede medir'];
 const ICON_MUTED = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4zM23 9l-6 6M17 9l6 6"/></svg>';
 const ICON_SOUND = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
 let HT = [];
@@ -759,9 +775,9 @@ function renderHome(){
     <div class="glow"></div>
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">3Be Consulting · Academia virtual</span>
-        <h1 style="margin-top:22px">Transforma tu equipo<br><span class="rotator accent">${ROT.map((w,i)=>`<span class="${i===0?'on':''}">${w}</span>`).join('')}</span></h1>
-        <p class="lead">Talleres virtuales y consultoría para crecer como personas y como empresa.</p>
+        <span class="eyebrow">#SerMásTú · Práctica · Anónima · Medible</span>
+        <h1 style="margin-top:22px">Formación de líderes que<br><span class="rotator accent">${ROT.map((w,i)=>`<span class="${i===0?'on':''}">${w}</span>`).join('')}</span></h1>
+        <p class="lead">Talleres prácticos y kinestésicos, con evaluación anónima de cultura y medición real de impacto. No conferencias. No charlas de relleno.</p>
         <div class="hero-ctas">
           <a href="#/" data-scroll="adelanto" class="btn btn-primary">${I.playSm} Ver el adelanto</a>
           <a href="#/academia" class="btn btn-ghost">Explorar talleres</a>
@@ -784,6 +800,7 @@ function renderHome(){
               <circle class="ring r2" cx="295" cy="225" r="62" stroke="url(#eg2)" stroke-width="1.6"/>
               <circle class="ring r3" cx="250" cy="300" r="62" stroke="url(#eg2)" stroke-width="1.6"/>
             </g>
+            <g class="ring-labels"><text x="180" y="212">Creencias</text><text x="320" y="212">Propósito</text><text x="250" y="330">Acuerdos</text></g>
             <circle class="core" cx="250" cy="250" r="7" fill="#E6EEFF"/>
             <circle cx="480" cy="250" r="4.5" fill="#9DBCFF"><animateTransform attributeName="transform" type="rotate" from="0 250 250" to="360 250 250" dur="24s" repeatCount="indefinite"/></circle>
             <circle cx="250" cy="80" r="3.5" fill="#3D74FF"><animateTransform attributeName="transform" type="rotate" from="360 250 250" to="0 250 250" dur="18s" repeatCount="indefinite"/></circle>
@@ -792,24 +809,24 @@ function renderHome(){
         </div>
         <div class="par" data-d="1.2" style="left:-4%;top:10%"><a href="#/curso/creencias" class="float-card" style="position:static;display:block;width:230px">
           <div class="muted" style="font-size:12px">Continuar curso</div>
-          <div style="font-weight:600;margin:4px 0 10px">Creencias limitantes</div>
-          <div class="bar"><i style="width:68%"></i></div>
-          <div class="muted" style="font-size:12px;margin-top:6px">68% · Clase 4 de 5</div></a></div>
+          <div style="font-weight:600;margin:4px 0 10px">Taller 2 · Propósito</div>
+          <div class="bar"><i style="width:42%"></i></div>
+          <div class="muted" style="font-size:12px;margin-top:6px">42% de la ruta · 5 de 12 sesiones</div></a></div>
         <div class="par" data-d="0.8" style="right:-4%;top:46%"><a href="#/academia" class="float-card b" style="position:static;display:flex;gap:12px;align-items:center">
           <span class="success-ic" style="width:40px;height:40px;margin:0">${I.award}</span>
-          <div><div style="font-weight:600">Certificado emitido</div><div class="muted" style="font-size:12px">Finanzas corporativas · 92/100</div></div></a></div>
+          <div><div style="font-weight:600">Clima organizacional</div><div class="muted" style="font-size:12px">78/100 · ▲ +34 pts</div></div></a></div>
         <div class="par" data-d="1.5" style="left:6%;bottom:4%"><a href="#/empresas" class="float-card c" style="position:static;display:block;width:250px">
-          <div class="muted" style="font-size:12px;margin-bottom:8px">Avance del equipo · Talento Humano</div>
-          <div style="display:flex;align-items:flex-end;gap:6px;height:46px">${[40,65,52,80,90,72].map(v=>`<i style="flex:1;height:${v}%;border-radius:4px;background:linear-gradient(180deg,#3D74FF,#142A52)"></i>`).join('')}</div></a></div>
+          <div class="muted" style="font-size:12px;margin-bottom:8px">Antes / después de 3be</div>
+          <div style="display:flex;align-items:flex-end;gap:6px;height:46px">${[[44,78],[51,83],[39,71],[58,88]].map(([a,b])=>`<i style="flex:1;height:${a}%;border-radius:4px;background:rgba(157,188,255,.3)"></i><i style="flex:1;height:${b}%;border-radius:4px;background:linear-gradient(180deg,#3D74FF,#142A52);margin-right:6px"></i>`).join('')}</div></a></div>
       </div>
     </div>
   </section>
 
   <section class="container stats reveal">
-    <div class="stat"><b data-to="4">0</b><span>talleres virtuales</span></div>
-    <div class="stat"><b data-to="${COURSES.reduce((s,c)=>s+c.lessons.length,0)}">0</b><span>clases en video</span></div>
-    <div class="stat"><b data-to="100" data-suf="%">0</b><span>en línea</span></div>
-    <div class="stat"><b data-to="24" data-suf="/7">0</b><span>acceso desde el celular</span></div>
+    <div class="stat"><b data-to="70" data-suf="%">0</b><span>de las personas teme expresarse en su organización (Harvard)</span></div>
+    <div class="stat"><b data-to="70" data-suf="%">0</b><span>de las conferencias y charlas no generan cambio real (Harvard)</span></div>
+    <div class="stat"><b data-to="0">0</b><span>equipos fuera del puesto: la formación se integra a la operación</span></div>
+    <div class="stat"><b data-to="100" data-suf="%">0</b><span>anónima: nadie sabe quién dijo qué</span></div>
   </section>
 
   <section class="section" id="adelanto" style="scroll-margin-top:60px">
@@ -839,9 +856,28 @@ function renderHome(){
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true"><div class="marquee-track">${[0,1].map(()=>['Creencias limitantes','Propósito','Legado','Negociación','Ventas por WhatsApp','Finanzas','Liderazgo consciente','Bienestar'].map(t=>`<span>${t}</span>`).join('')).join('')}</div></div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">${[0,1].map(()=>['#SerMásTú','Seguridad psicológica','Creencias','Propósito','Legado','Negociación','Acuerdos','Feedback asertivo'].map(t=>`<span>${t}</span>`).join('')).join('')}</div></div>
 
   <section class="section">
+    <div class="container">
+      <div class="section-head reveal"><div><span class="eyebrow">Los tres pilares · el símbolo 3be</span><h2 style="margin-top:14px">Tres formas de <span class="accent">ser más tú</span></h2></div><span class="muted" style="font-size:14px">+ Finanzas corporativas como taller complementario</span></div>
+      <div class="grid g3">
+        ${COURSES.filter(c=>!c.extra).map(c=>`<a href="#/curso/${c.id}" class="card tilt pillar reveal"><span class="pillar-n">SER ${c.n}</span><h3 class="serif">${c.title}</h3><p class="muted">${c.tagline}</p><span class="link" style="display:flex;gap:6px;align-items:center;margin-top:auto">Ver taller ${I.arrow}</span></a>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <h2 class="reveal" style="margin-bottom:30px">Por qué <span class="accent">3be</span></h2>
+      <div class="grid g2 vs reveal">
+        <div class="card vs-old"><span class="eyebrow" style="color:var(--muted)">Lo que ofrece el mercado hoy</span><ul>${['Charlas de venta masiva','Capacitaciones generales y conferencias','Aprendizaje pasivo que se olvida','Sin medición anónima del clima','Sin seguimiento por persona'].map(t=>`<li><span>—</span>${t}</li>`).join('')}</ul></div>
+        <div class="card vs-new"><span class="eyebrow">Lo que hace 3be diferente</span><ul>${['Talleres kinestésicos e interactivos','Evaluación de cultura 100% anónima','Videos guiados en cada taller','Registro y seguimiento por persona','Impacto medible: cultura + operación'].map(t=>`<li><span>+</span>${t}</li>`).join('')}</ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
     <div class="container">
       <span class="eyebrow reveal">Descubre tu taller</span>
       <h2 class="reveal" style="margin-top:14px">¿Qué quieres <span class="accent">transformar?</span></h2>
@@ -856,8 +892,8 @@ function renderHome(){
         <div>
           <span class="eyebrow">Para Talento Humano</span>
           <h2 style="margin:14px 0 16px">¿Cómo está <span class="accent">tu equipo?</span></h2>
-          <p class="muted" style="font-size:17px;margin-bottom:26px">Responde la primera pregunta del diagnóstico gratuito.</p>
-          <div class="mini-steps" style="justify-content:flex-start;margin:0"><span><b>1</b>Diagnóstico</span><i></i><span><b>2</b>Plan</span><i></i><span><b>3</b>Seguimiento</span></div>
+          <p class="muted" style="font-size:17px;margin-bottom:26px">Mide el clima real de forma anónima. Responde la primera pregunta.</p>
+          <div class="mini-steps" style="justify-content:flex-start;margin:0"><span><b>1</b>Diagnóstico anónimo</span><i></i><span><b>2</b>Plan</span><i></i><span><b>3</b>Impacto</span></div>
         </div>
         <div class="qcard">
           <span class="chip" style="margin-bottom:14px">Pregunta 1 de 8</span>
@@ -877,12 +913,14 @@ function renderHome(){
 
   <section class="section" style="padding-top:0">
     <div class="container">
-      <h2 class="reveal" style="margin-bottom:36px">Así <span class="accent">funciona</span></h2>
-      <div class="steps reveal">
-        <div class="step"><h3>Elige</h3><p>Tu taller o el de tu equipo.</p></div>
-        <div class="step"><h3>Paga</h3><p>Tarjeta, PSE o Nequi.</p></div>
-        <div class="step"><h3>Aprende</h3><p>Videos a tu ritmo.</p></div>
-        <div class="step"><h3>Certifícate</h3><p>Evaluación al final.</p></div>
+      <h2 class="reveal" style="margin-bottom:12px">El recorrido, <span class="accent">paso a paso</span></h2>
+      <p class="muted reveal" style="font-size:17px;margin-bottom:36px">Del miedo a expresarse a la transformación medible, sin salir del rol.</p>
+      <div class="steps five reveal">
+        <div class="step"><h3>Diagnóstico anónimo</h3><p>Línea base de cultura en 6 minutos.</p></div>
+        <div class="step"><h3>Formación</h3><p>3 talleres con video guiado y práctica.</p></div>
+        <div class="step"><h3>Reto real</h3><p>Lo aprendido se aplica en el equipo.</p></div>
+        <div class="step"><h3>Feedback asertivo</h3><p>Espacio guiado y canal anónimo.</p></div>
+        <div class="step"><h3>Impacto</h3><p>Antes y después, en indicadores.</p></div>
       </div>
     </div>
   </section>
@@ -976,16 +1014,22 @@ function setupTeaser(){
 /* =====================================================================
    DIAGNÓSTICO PARA TALENTO HUMANO
    ===================================================================== */
-const DIMS = { creencias:'Mentalidad', proposito:'Propósito', negociacion:'Ventas', finanzas:'Finanzas' };
+const DIMS = {
+  seguridad:{name:'Seguridad psicológica', course:'creencias'},
+  comunicacion:{name:'Comunicación asertiva', course:'negociacion'},
+  proposito:{name:'Propósito compartido', course:'proposito'},
+  conflictos:{name:'Manejo de conflictos', course:'negociacion'},
+  reconocimiento:{name:'Reconocimiento', course:'proposito'},
+};
 const DQ = [
-  ['creencias','Mi equipo asume nuevos retos con confianza.'],
-  ['creencias','Ante un error, el equipo aprende en vez de buscar culpables.'],
+  ['seguridad','Las personas expresan lo que piensan sin miedo a ser juzgadas.'],
+  ['seguridad','Ante un error, el equipo aprende en vez de buscar culpables.'],
+  ['comunicacion','Nos damos retroalimentación de forma clara y respetuosa.'],
+  ['comunicacion','Las dificultades se hablan a tiempo, no por los pasillos.'],
   ['proposito','Las personas conocen y comparten el propósito de la empresa.'],
   ['proposito','Los colaboradores sienten que su trabajo deja huella.'],
-  ['negociacion','El equipo vende y hace seguimiento por WhatsApp con método.'],
-  ['negociacion','Manejamos objeciones de precio sin regalar descuentos.'],
-  ['finanzas','Los líderes entienden los números de su área.'],
-  ['finanzas','Decidimos con indicadores como margen y flujo de caja.'],
+  ['conflictos','Los desacuerdos terminan en acuerdos, no en rupturas.'],
+  ['reconocimiento','Los logros del equipo se reconocen con frecuencia.'],
 ];
 const SCALE = ['Nunca','Pocas veces','A veces','Casi siempre','Siempre'];
 const SIZES = [['1 a 10',8],['11 a 25',20],['26 a 50',40],['Más de 50',60]];
@@ -1001,7 +1045,7 @@ function renderDiag(){
     const name = S.user?.kind==='rrhh' ? esc(S.user.name.split(' ')[0]) : '';
     return wrap(`<span class="icon-box" style="margin:0 auto 22px">${I.chart}</span>
       <h1 class="diag-title">${name?`Hola, ${name}.<br>`:''}Diagnostiquemos <span class="accent">tu equipo</span></h1>
-      <p class="muted" style="font-size:18px;margin:16px 0 34px">9 preguntas · 2 minutos · resultado inmediato</p>
+      <p class="muted" style="font-size:18px;margin:16px 0 34px">Clima y cultura · 9 preguntas · 2 minutos</p>
       <button class="btn btn-primary" data-act="dStart">Empezar ${I.arrow}</button>
       ${S.user?.kind==='rrhh'?`<div style="margin-top:18px"><a href="#/panel-empresa" class="muted" style="font-size:14px">Saltar por ahora</a></div>`:''}`);
   }
@@ -1010,21 +1054,22 @@ function renderDiag(){
     if (s === 1) return wrap(`${bar}<h2 class="diag-q">¿Cuántas personas quieres formar?</h2>
       <div class="diag-opts g2x">${SIZES.map(([t],i)=>`<button class="diag-opt ${DG.size===i?'on':''}" data-act="dSize" data-i="${i}">${t}</button>`).join('')}</div>`);
     const qi = s-2, [dim,q] = DQ[qi];
-    return wrap(`${bar}<span class="chip" style="margin-bottom:18px">${DIMS[dim]}</span><h2 class="diag-q">${q}</h2>
+    return wrap(`${bar}<span class="chip" style="margin-bottom:18px">${DIMS[dim].name}</span><h2 class="diag-q">${q}</h2>
       <div class="diag-opts">${SCALE.map((t,i)=>`<button class="diag-opt ${DG.a[qi]===i+1?'on':''}" data-act="dAns" data-i="${i+1}"><b>${i+1}</b>${t}</button>`).join('')}</div>`);
   }
   return renderDiagResult();
 }
 function diagScores(){
   const sc={}; Object.keys(DIMS).forEach(d=>{ const v=DQ.map((q,i)=>q[0]===d?DG.a[i]:null).filter(x=>x!=null); sc[d]=Math.round((v.reduce((a,b)=>a+b,0)/v.length-1)/4*100); });
-  const total=Math.round(Object.values(sc).reduce((a,b)=>a+b,0)/4);
-  let recs=Object.keys(sc).filter(d=>sc[d]<75).sort((a,b)=>sc[a]-sc[b]).slice(0,3);
-  if(!recs.length) recs=[Object.keys(sc).sort((a,b)=>sc[a]-sc[b])[0]];
+  const keys=Object.keys(sc), total=Math.round(keys.reduce((a,k)=>a+sc[k],0)/keys.length);
+  const low=keys.filter(d=>sc[d]<75).sort((a,b)=>sc[a]-sc[b]);
+  let recs=[...new Set(low.map(d=>DIMS[d].course))].slice(0,3);
+  if(!recs.length) recs=[DIMS[keys.sort((a,b)=>sc[a]-sc[b])[0]].course];
   return { scores:sc, total, recs, seats:SIZES[DG.size??0][1], date:today() };
 }
 function diagCard(d, compact=false){
-  return Object.keys(DIMS).map(k=>{ const v=d.scores[k], [l,c]=level(v);
-    return `<div class="hbar" style="grid-template-columns:${compact?'100px 1fr 44px':'120px 1fr 120px'}"><span>${DIMS[k]}</span><div class="bar ${c==='ok'?'ok':''}" style="height:10px"><i style="width:${Math.max(v,4)}%"></i></div>${compact?`<b style="text-align:right">${v}</b>`:`<span class="chip ${c}" style="justify-self:end">${l}</span>`}</div>`; }).join('');
+  return Object.keys(DIMS).map(k=>{ const v=d.scores[k] ?? 0, [l,c]=level(v);
+    return `<div class="hbar" style="grid-template-columns:${compact?'150px 1fr 40px':'190px 1fr 120px'}"><span>${DIMS[k].name}</span><div class="bar ${c==='ok'?'ok':''}" style="height:10px"><i style="width:${Math.max(v,4)}%"></i></div>${compact?`<b style="text-align:right">${v}</b>`:`<span class="chip ${c}" style="justify-self:end">${l}</span>`}</div>`; }).join('');
 }
 function renderDiagResult(){
   const d = S.diag || diagScores();
@@ -1037,10 +1082,11 @@ function renderDiagResult(){
     </div>
     <div class="card" style="margin-bottom:28px">${diagCard(d)}</div>
     <h3 style="margin-bottom:14px">Te recomendamos</h3>
-    <div class="grid" style="gap:10px;margin-bottom:32px">${d.recs.map(id=>`<a href="#/curso/${id}" class="card rec"><span class="num-sm">${course(id).n}</span><span style="flex:1"><b>${course(id).title}</b><div class="muted" style="font-size:13px">${DIMS[id]} · ${d.scores[id]}/100</div></span>${I.arrow}</a>`).join('')}</div>
+    <div class="grid" style="gap:10px;margin-bottom:32px">${d.recs.map(id=>`<a href="#/curso/${id}" class="card rec"><span class="num-sm">${course(id).n}</span><span style="flex:1"><b>${course(id).title}</b><div class="muted" style="font-size:13px">Fortalece: ${Object.keys(DIMS).filter(k=>DIMS[k].course===id).map(k=>DIMS[k].name.toLowerCase()).join(' y ')}</div></span>${I.arrow}</a>`).join('')}</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       ${hasCo ? `<a href="#/panel-empresa" class="btn btn-primary">Ir a mi panel ${I.arrow}</a>`
               : `<button class="btn btn-primary" data-act="dBuy">Comprar plan sugerido · ${d.seats} cupos</button>`}
+      <button class="btn btn-ghost" data-act="toast" data-msg="Enlace anónimo enviado al equipo (simulado). Nadie sabrá quién respondió qué.">Enviar anónimo al equipo</button>
       <button class="btn btn-ghost" data-act="dRedo">Repetir</button>
     </div>
   </div></section>`;
@@ -1057,8 +1103,8 @@ function diagNext(){
 function renderEmpresas(){
   return `<section class="page-hero"><div class="container" style="text-align:center;max-width:760px">
       <span class="eyebrow">Para Talento Humano</span>
-      <h1 style="font-size:clamp(36px,5vw,60px);margin:14px 0 18px">Forma a tu equipo <span class="accent">desde el ser</span></h1>
-      <p class="muted" style="font-size:18px;margin-bottom:30px">Empieza con un diagnóstico gratis y recibe un plan a la medida.</p>
+      <h1 style="font-size:clamp(36px,5vw,60px);margin:14px 0 18px">Forma líderes <span class="accent">sin frenar la operación</span></h1>
+      <p class="muted" style="font-size:18px;margin-bottom:30px">Diagnóstico anónimo de cultura, talleres prácticos y un tablero que traduce el cambio humano en indicadores.</p>
       <div class="hero-ctas" style="justify-content:center">
         <a href="#/diagnostico" class="btn btn-primary">${S.diag?'Ver mi diagnóstico':'Hacer diagnóstico · 2 min'} ${I.arrow}</a>
         <a href="#/empresas" data-scroll="plan" class="btn btn-ghost">Ir a planes</a>
@@ -1077,7 +1123,7 @@ function renderCatalog(){
   return `<section class="page-hero"><div class="container">
       <div class="breadcrumb"><a href="#/">Inicio</a> / Academia</div>
       <span class="eyebrow">Academia 3Be</span>
-      <h1 style="font-size:clamp(36px,5vw,60px);margin-top:14px">Talleres virtuales <span class="accent">desde el ser</span></h1>
+      <h1 style="font-size:clamp(36px,5vw,60px);margin-top:14px">Talleres prácticos, <span class="accent">no charlas</span></h1>
       <p class="muted" style="max-width:620px;margin-top:16px;font-size:18px">Cursos en video, con evaluación y certificado. Paga en línea y empieza de inmediato.</p>
     </div></section>
     <section class="section" style="padding-top:50px"><div class="container">
@@ -1099,7 +1145,7 @@ function renderCourse(id){
         <span class="eyebrow">Curso ${c.n} · ${c.level}</span>
         <h1 style="font-size:clamp(36px,5vw,58px);margin-top:14px">${c.title}</h1>
         <p class="muted" style="max-width:640px;margin-top:16px;font-size:18px">${c.tagline}</p>
-        <div class="course-meta" style="margin-top:22px;font-size:14px"><span style="display:flex;gap:6px;align-items:center">${I.clock}${c.hours} de video</span><span style="display:flex;gap:6px;align-items:center">${I.book}${c.lessons.length} clases</span><span>Evaluación final</span><span>Certificado 3Be</span><span>Acceso 12 meses</span></div>
+        <div class="course-meta" style="margin-top:22px;font-size:14px"><span style="display:flex;gap:6px;align-items:center">${I.clock}${c.hours}</span><span style="display:flex;gap:6px;align-items:center">${I.book}${c.lessons.length} clases</span><span>Evaluación final</span><span>Certificado 3Be</span><span>Acceso 12 meses</span></div>
       </div></div>
     </div></section>
     <section class="section" style="padding-top:50px"><div class="container layout-2">
@@ -1240,6 +1286,7 @@ function renderMyLearning(){
       <div class="card kpi"><div class="l">Certificados</div><div class="v">${certs.length}</div></div>
     </div></div></section>
   <section class="section" style="padding-top:50px"><div class="container">
+    ${S.user.kind==='colaborador'?`<div class="card" style="margin-bottom:30px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start"><span class="icon-box" style="margin:0">${I.shield}</span><div><h3 style="margin-bottom:4px">Canal anónimo</h3><p class="muted" style="font-size:14px;margin-bottom:14px">Expresa una dificultad o una queja. Nadie sabrá que fuiste tú.</p><form id="anonForm" style="display:flex;gap:10px;flex-wrap:wrap"><input class="input" required placeholder="Escribe aquí…" style="flex:1;min-width:220px"><button class="btn btn-primary btn-sm">Enviar anónimo</button></form></div></div>`:''}
     <h2 style="font-size:30px;margin-bottom:22px">Mis cursos</h2>
     ${ids.length? `<div class="grid g2">${ids.map(id=>{const c=course(id),e=en[id],p=pct(id,e),passed=e.score>=70;
       const next = c.lessons.findIndex((_,i)=>!e.done.includes(i));
@@ -1473,6 +1520,7 @@ function renderCompany(){
     <aside class="dash-side">
       <div style="padding:0 14px 20px"><div class="muted" style="font-size:12px">Empresa</div><b>${esc(co.name)}</b></div>
       <a class="on" href="#/panel-empresa">${I.chart} Resumen</a>
+      <a href="#/panel-empresa" data-scroll="impacto">${I.target} Impacto</a>
       <a href="#/panel-empresa" data-scroll="colab">${I.users} Colaboradores</a>
       <a href="#/empresas">${I.card} Comprar más cupos</a>
       <a href="#/academia">${I.book} Catálogo</a>
@@ -1500,6 +1548,23 @@ function renderCompany(){
         <div class="card" style="display:flex;gap:26px;align-items:center;flex-wrap:wrap"><div class="donut" style="background:conic-gradient(var(--ok) 0 ${a1}deg,var(--blue) ${a1}deg ${a2}deg,var(--warn) ${a2}deg ${a3}deg,#2a3650 ${a3}deg 360deg)"><b>${used}</b></div>
           <div class="legend"><h3 style="font-size:16px;margin-bottom:14px">Estado</h3><div><i style="background:var(--ok)"></i>Certificados · ${st.cert}</div><div><i style="background:var(--blue)"></i>En curso · ${st.curso}</div><div><i style="background:var(--warn)"></i>Eval. pendiente · ${st.pend}</div><div><i style="background:#2a3650"></i>Sin iniciar · ${st.sin}</div></div></div>
       </div>`:''}
+      <div id="impacto" style="scroll-margin-top:100px;margin-bottom:34px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px"><h3 style="font-size:20px">El impacto, en números</h3><span class="chip gray">Datos de demostración</span></div>
+        <div class="grid g4" style="margin-bottom:20px">
+          <div class="card kpi"><div class="l">Clima organizacional</div><div class="v">78<span class="muted" style="font-size:18px">/100</span></div><div class="s" style="color:var(--ok)">▲ +34 pts vs. línea base</div></div>
+          <div class="card kpi"><div class="l">Líderes formados</div><div class="v">142</div><div class="s" style="color:var(--ok)">92% de finalización</div></div>
+          <div class="card kpi"><div class="l">Rotación voluntaria</div><div class="v">6.1%</div><div class="s" style="color:var(--ok)">▼ −4.3 pts</div></div>
+          <div class="card kpi"><div class="l">Horas fuera de operación</div><div class="v">0</div><div class="s">formación integrada</div></div>
+        </div>
+        <div class="grid g2" style="margin-bottom:20px">
+          <div class="card"><h3 style="font-size:16px;margin-bottom:4px">Antes y después</h3><p class="muted" style="font-size:13px;margin-bottom:10px">Línea base vs. medición posterior</p>
+            <div class="cols" style="height:180px">${[['Clima',44,78],['Confianza',51,83],['Feedback',39,71],['Compromiso',58,88]].map(([t,a,b])=>`<div class="c"><div style="display:flex;gap:4px;align-items:flex-end;height:100%;width:100%;justify-content:center"><i style="height:${a}%;max-width:22px;background:rgba(142,154,179,.35)"></i><i style="height:${b}%;max-width:22px"></i></div>${t}<b style="color:var(--text)">${a} → ${b}</b></div>`).join('')}</div></div>
+          <div class="card"><h3 style="font-size:16px;margin-bottom:4px">Dimensiones de cultura</h3><p class="muted" style="font-size:13px;margin-bottom:18px">Evaluación anónima (0–100)</p>
+            ${[['Seguridad psicológica',81],['Comunicación asertiva',74],['Propósito compartido',69],['Manejo de conflictos',72],['Reconocimiento',66]].map(([t,v])=>`<div class="hbar" style="grid-template-columns:170px 1fr 34px"><span>${t}</span><div class="bar ${v>=75?'ok':''}" style="height:9px"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join('')}</div>
+        </div>
+        <div class="card"><h3 style="font-size:16px;margin-bottom:4px">Voz anónima del equipo</h3><p class="muted" style="font-size:13px;margin-bottom:16px">Nadie ve quién lo escribió.</p>
+          <div class="grid g3">${[['Por primera vez sentí que podía decir lo que pensaba sin miedo a que me señalaran.','Área operaciones'],['El taller de creencias me sirvió más que cinco años de charlas. Aquí sí practiqué.','Líder de turno'],['Aprendí a negociar con mi jefe sin romper la relación. Eso cambió mi día a día.','Coordinación']].map(([q,a])=>`<blockquote class="quote">“${q}”<span>— ${a}</span></blockquote>`).join('')}</div></div>
+      </div>
       <div id="colab" style="scroll-margin-top:100px">
         <h3 style="font-size:20px;margin-bottom:16px">Colaboradores</h3>
         ${used? `<div class="toolbar">
@@ -1582,10 +1647,10 @@ function renderAdmin(){
     {ref:'3BE-7HD2LP',who:'Mariana Toro',what:'Finanzas corporativas',total:290000,date:'1 de diciembre de 2026',method:'card'},
     {ref:'3BE-P0QW3E',who:'Jorge Alzate',what:'Ruta completa 3Be (4 cursos)',total:690000,date:'29 de noviembre de 2026',method:'nequi'},
     {ref:'3BE-Z8R1TT',who:'Inversiones del Valle S.A.S',what:'35 cupos empresa',total:5320000,date:'27 de noviembre de 2026',method:'transfer'},
-    {ref:'3BE-M4N6BV',who:'Sara Londoño',what:'Creencias limitantes',total:190000,date:'26 de noviembre de 2026',method:'davi'},
+    {ref:'3BE-M4N6BV',who:'Sara Londoño',what:'Reprogramar creencias y miedos',total:190000,date:'26 de noviembre de 2026',method:'davi'},
   ];
   const revenue = sales.reduce((s,x)=>s+x.total,0);
-  const byCourse = [['Creencias limitantes',38],['Propósito y legado',27],['Negociación y ventas desde el celular',44],['Finanzas corporativas',21]];
+  const byCourse = [['Reprogramar creencias',38],['Propósito y legado',27],['Negociación y acuerdos',44],['Finanzas corporativas',21]];
   const weeks = [12,18,15,24,21,30,34,41];
   const max=Math.max(...weeks);
   return `<div class="dash" data-noft>
@@ -1750,6 +1815,7 @@ document.addEventListener('submit', e=>{
   if (f.id==='coForm'){ companyPay(Object.fromEntries(new FormData(f))); }
   if (f.id==='invForm'){ submitInvite(f); }
   if (f.id==='quizForm'){ gradeQuiz(f); }
+  if (f.id==='anonForm'){ f.reset(); toast('Mensaje enviado de forma anónima. Gracias por expresarte.'); }
 });
 document.addEventListener('change', e=>{
   if (e.target.matches('#quizForm input[type=radio]')){ const q=e.target.closest('.opt').dataset.q; document.querySelectorAll(`.opt[data-q="${q}"]`).forEach(o=>o.classList.toggle('sel', o.contains(e.target))); }
